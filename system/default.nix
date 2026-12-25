@@ -7,7 +7,7 @@
     ./modules/virtualisation.nix
   ];
 
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
   #Bootloader
   boot.loader.efi.canTouchEfiVariables = true;
@@ -63,11 +63,14 @@
   
   users.users.astosolo = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "uinput" "input" ];
+    extraGroups = [ "wheel" "networkmanager" "uinput" "input" "gamemode" ];
     packages = with pkgs; [
       tree
     ];
   };
+
+  networking.networkmanager.insertNameservers = [ "1.1.1.1" "1.0.0.1" ];
+  networking.networkmanager.dns = "none";
 
   networking.networkmanager.ensureProfiles = {
     environmentFiles = [ config.age.secrets.wifi.path ];
@@ -97,7 +100,8 @@
 
   programs.mango.enable = true;
   programs.dconf.enable = true;
-  
+  services.cloudflare-warp.enable = true;
+
   programs.thunar.enable = true;
   services.tumbler.enable = true;
   services.gvfs.enable = true;
@@ -108,12 +112,24 @@
   hardware.uinput.enable = true;
   systemd.user.services.opentabletdriver.unitConfig.ConditionEnvironment = lib.mkForce [ ];
 
-  services.zerotierone = {
-  enable = true;
-  joinNetworks = [
-    "2873fd00f2e59695"
+  programs.gamemode = {
+    enable = true;
+    settings.general.renice = 10;
+  };
+
+  programs.gamescope.enable = true;
+
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+    package = pkgs.appimage-run.override {
+      extraPkgs = pkgs: with pkgs; [ icu openssl curl zlib ];
+    };
+  };
+
+  nixpkgs.config.permittedInsecurePackages = [
+    "clion-2026.2.4.1"
   ];
-};
 
   environment.systemPackages = with pkgs; [ 
     vim
@@ -121,9 +137,6 @@
     git
     kitty
     firefox
-    pavucontrol
-    blueman
-    helvum
     ntfs3g
     disko
     efibootmgr
@@ -141,6 +154,7 @@
   ];
 
   fonts.packages = with pkgs; [
+    corefonts
     nerd-fonts.jetbrains-mono
 
     (runCommand "tabler-icons-font" {
