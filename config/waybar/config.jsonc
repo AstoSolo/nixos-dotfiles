@@ -1,226 +1,222 @@
 {
     "layer": "top",
-    "position": "top",
-    "height": 32,
-    "spacing": 2,
-    "margin-left": 0,
-    "margin-right": 0,
-
+    "position": "bottom",
+    "height": 34,
+    "width": 1200,
+    "spacing": 0,
+    "margin-bottom": 4,
 
 // Modules
-    "modules-left": [
-        "clock",
-        "mango/window"
-    ],
+    "modules-left": ["group/menu", "mango/workspaces", "custom/layout", "mango/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["group/tray-drawer", "mango/language", "battery", "wireplumber#source", "wireplumber", "bluetooth", "network", "custom/power"],
 
-    "modules-center": [
-        "mango/workspaces",
-        "mango/layout"
-    ],
-
-    "modules-right": [
-        "group/expand",
-        "tray",
-        "mango/language",
-        "bluetooth",
-        "network",
-        "battery"
-    ],
-
-    "group/expand": {
+// Modules configuration
+    // Left
+    "group/menu": {
         "orientation": "inherit",
         "drawer": {
-            "transition-duration": 500,
-            "transition-left-to-right": false,
+            "transition-duration": 400,
+            "transition-left-to-right": true,
             "children-class": "drawer-child"
         },
         "modules": [
-            "custom/expand-icon",
+            "custom/logo",
             "backlight",
-            "idle_inhibitor",
+            "custom/separator",
             "cpu",
-            "memory",
-            "disk",
+            "custom/memory",
+            "custom/separator",
             "temperature",
-            "wireplumber#source",
-            "wireplumber#sink"
+            "custom/gpu-temp",
+            "custom/separator"
         ]
     },
 
-    "custom/expand-icon": {
-        "format": " ",
-        "tooltip": false
+    "custom/logo": {
+        "format": "",
+        "tooltip-format": "i use nixos btw"
     },
 
+    "mango/workspaces": {
+        "format": "{index}",
+        "hide-empty": false,
+        "on-click": "activate",
+        "on-click-right": "toggle",
+        "overview-label": "overview"
+    },
 
-// Modules configuraton
-    // Left
-    "clock": {
-        "format": "{:%H:%M}",
-        "format-alt": "{:%a, %b %d - %H:%M}",
-        "tooltip-format": "<tt><small>{calendar}</small></tt>",
-        "calendar": {
-		        "mode"             : "year",
-		        "mode-mon-col"     : 3,
-		        "weeks-pos"        : "right",
-		        "first-day-of-week": 1,
-		        "on-scroll"        : 1,
-		        "on-click-right"   : "mode",
-		        "format": {
-			        "months":     "<span color='#ffead3'><b>{}</b></span>",
-			        "days":       "<span color='#ecc6d9'><b>{}</b></span>",
-			        "weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
-			        "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
-		        }
+    "custom/layout": {
+        "exec": "mmsg watch monitor \"$WAYBAR_OUTPUT_NAME\" | jq --unbuffered -c '.layout_symbol as $s | {text: \"layout\", alt: $s, class: $s, tooltip: ({T:\"tile\",S:\"scroller\",M:\"monocle\",G:\"grid\",F:\"fair\",K:\"deck\",DW:\"dwindle\",CT:\"center tile\",VT:\"vertical tile\",RT:\"right tile\",VS:\"vertical scroller\",VG:\"vertical grid\",VK:\"vertical deck\",VF:\"vertical fair\",FL:\"floating\"}[$s] // $s)}'",
+        "return-type": "json",
+        "restart-interval": 5,
+        "format": "{icon}",
+        "format-icons": {
+            "T": "<span font_family='tabler-icons'>&#xeada;</span>",
+            "S": "<span font_family='tabler-icons'>&#xf659;</span>",
+            "M": "<span font_family='tabler-icons'>&#xeb2c;</span>",
+            "G": "<span font_family='tabler-icons'>&#xedba;</span>",
+            "F": "<span font_family='tabler-icons'>&#xef94;</span>",
+            "K": "<span font_family='tabler-icons'>&#xeac8;</span>",
+            "DW": "<span font_family='tabler-icons'>&#xeacc;</span>",
+            "CT": "<span font_family='tabler-icons'>&#xead6;</span>",
+            "VT": "<span font_family='tabler-icons'>&#xead8;</span>",
+            "RT": "<span font_family='tabler-icons'>&#xead9;</span>",
+            "VS": "<span font_family='tabler-icons'>&#xf65a;</span>",
+            "VG": "<span font_family='tabler-icons'>&#xeaba;</span>",
+            "VK": "<span font_family='tabler-icons'>&#xfef5;</span>",
+            "VF": "<span font_family='tabler-icons'>&#xef95;</span>",
+            "FL": "<span font_family='tabler-icons'>&#xef06;</span>",
+            "default": "<span font_family='tabler-icons'>&#xeadb;</span>"
         }
     },
 
     "mango/window": {
-        "max-length": 30,
-        "icon": true,
-        "icon-size": 16,
-
-      	"rewrite": {
-		        //"(.*) - Mozilla Firefox": "🌎 $1",
-		        //"(.*) - zsh": "> [$1]"
-	      }
+        "format": "[ {app_id} ] ~ $",
+        "max-length": 40,
+        "icon": false
     },
 
     // Center
-    "mango/workspaces": {
-        "format": "{icon}",
-        "hide-empty": true,
-        "on-click": "activate",
-        "on-click-right": "toggle",
-        "overview-label": "Overview 󰗘"
-
+    "clock": {
+        "format": "{:%A %H:%M}",
+        "format-alt": "{:%d.%m.%Y %H:%M}",
+        "tooltip-format": "<span font_family='JetBrainsMono Nerd Font'>{calendar}</span>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "first-day-of-week": 1,
+            "on-scroll": 1,
+            "format": {
+                "months": "<b>{}</b>",
+                "weekdays": "<b>{}</b>",
+                "today": "<span class='today'><b>{}</b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
     },
-    
-    "mango/layout": {
-      "format": "",
-      "format-T": " ",
-      "format-S": " ",
-      "format-M": "󰕰 ",
-      "format-G": "󰝘 "
-    },
-
 
     // Right
-
-
-    "tray": {
-    	"icon-size": 21,
-	    "spacing": 10,
-
-      "ignore-list": [
-          "blueman"
-      ]
+    "group/tray-drawer": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "transition-left-to-right": false,
+            "children-class": "drawer-child"
+        },
+        "modules": ["custom/tray-arrow", "tray"]
     },
 
-
-    "backlight": {
-        "format": "{icon}",
-        "format-alt": "{percent}% {icon}",
-        "format-icons": ["󱩎", "󰛨"],
+    "custom/tray-arrow": {
+        "format": "<span font_family='tabler-icons'>\uea60</span>",
         "tooltip": false
     },
 
-    "idle_inhibitor": {
-        "format": "{icon}",
-	      "format-alt": "{timeleft}/{timeout} {icon}",
-	      "format-icons": {
-		        "activated": " ",
-		        "deactivated": " "
-	      },
-	      "timeout": 480,
-	      "dynamic-timeouts": true,
-	      "timeout-step": 10
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8,
     },
 
-
-    "cpu": {
-      "format": " " 
-    },
-    "memory": {
-        "format": " "
-    },
-    "disk":{
-        "format": " "
-    },
-      
-    "mango/language": {
-        "format": "{short}"
+    "wireplumber#source": {
+        "node-type": "Audio/Source",
+        "format": "<span font_family='tabler-icons'>&#xeaf0;</span>",
+        "format-muted": "<span font_family='tabler-icons'>&#xed16;</span>",
+        "on-click": "easyeffects",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
     },
 
     "bluetooth": {
-        "format": " {status}",
-        "format-on": "󰂯",
-        "format-off": "󰂲",
-        "format-connected": "󰂱 ",
-         
-        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
-        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
-        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-        "on-click": "blueman-manager"
+        "format-on": "<span font_family='tabler-icons'>&#xea37;</span>",
+        "format-off": "<span font_family='tabler-icons'>&#xeceb;</span>",
+        "format-disabled": "<span font_family='tabler-icons'>&#xeceb;</span>",
+        "format-connected": "<span font_family='tabler-icons'>&#xecea;</span>",
+        "tooltip-format": "{controller_alias}\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "kitty --class waybar-popup -e bluetui"
     },
 
-    "wireplumber#sink": {
-        "format": "{icon}",
-        "tooltip-format": "",
-        "format-muted": " ",
-        "format-icons": [" ", " ", " "],
-        "on-click": "helvum",
-        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+",
-        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "scroll-step": 5
+    "mango/language": {
+        "format": "{long}"
     },
-    "wireplumber#source": {
-        "node-type": "Audio/Source",
-        "format": "",
-        "format-muted": " ",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-        "scroll-step": 5
-    },
-
-    "network": {
-    "interval": 15,
-        "format-ethernet": " ",
-        "format-wifi": "\uf1eb ",
-        "format-disconnected": " ",
-
-        "tooltip-format": "{ifname} {ipaddr}/{cidr} via {gwaddr}",
-        "format-linked": "\uf059 No IP {ifname}",
-	      "tooltip-format-wifi": "{essid} ({signalStrength}%)  ",
-	      "tooltip-format-ethernet": "{ifname}  ",
-	      "tooltip-format-disconnected": "Disconnected",
-
-        "format-alt": "↓{bandwidthDownBytes} ↑{bandwidthUpBytes}"
-     },
 
     "battery": {
-        "format": "{icon}",
-        "format-alt": "{capacity}% {icon}",
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{capacity}% <span font_family='tabler-icons' size='14pt' rise='-2pt'>{icon}</span>",
         "format-icons": {
-		        "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-          	"charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+            "default": ["\uea34", "\uea2f", "\uea30", "\uea31", "\uea32"],
+            "charging": "\uea33"
         }
     },
 
     "wireplumber": {
-        "format": "{icon} {volume}%",
-        "tooltip": false,
-        "format-muted": " Muted",
-        "on-click": "pavucontrol",
-        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+",
-        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-",
-        "scroll-step": 5,
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "default": ["", " ", " "]
-        }
+        "format": "<span font_family='tabler-icons'>{icon}</span>",
+        "format-muted": "<span font_family='tabler-icons'>\ueb50</span>",
+        "format-icons": ["\ueb4f", "\ueb51"],
+        "tooltip-format": "{volume}%",
+        "on-click": "kitty --class waybar-popup -e wiremix --tab output",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 2%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"
     },
+
+    "network": {
+        "interval": 15,
+        "format-wifi": "<span font_family='tabler-icons'>\ueb52</span>",
+        "format-ethernet": "<span font_family='tabler-icons'>\uf09f</span>",
+        "format-linked": "<span font_family='tabler-icons'>\uf414</span>",
+        "format-disconnected": "<span font_family='tabler-icons'>\uecfa</span>",
+        "format-alt": "<span size='11pt'>[{bandwidthDownBytes} <span font_family='tabler-icons'>&#xedac;</span> {bandwidthUpBytes}]</span>",
+        "tooltip-format": "{ifname} {ipaddr}/{cidr}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
+        "tooltip-format-disconnected": "Disconnected"
+    },
+
+    "custom/power": {
+        "format": "<span font_family='tabler-icons'>\ueb0d</span>",
+        "tooltip": false,
+        "on-click": "case \"$(printf 'Shutdown\\nReboot\\nSuspend\\nLogout' | fuzzel --dmenu --lines 4 --width 20 --prompt '> ')\" in Shutdown) systemctl poweroff;; Reboot) systemctl reboot;; Suspend) systemctl suspend;; Logout) loginctl terminate-user \"$USER\";; esac"
+    },
+
+    // Group
+    "custom/separator": {
+        "format": "│",
+        "tooltip": false
+    },
+
+    "backlight": {
+        "format": "<span font_family='tabler-icons'>&#xeb30;</span>",
+        "tooltip-format": "Brightness: {percent}%"
+    },
+
+    "cpu": {
+        "interval": 5,
+        "format": "<span font_family='tabler-icons'>&#xef8e;</span>",
+        "tooltip-format": "CPU   {usage}%\nFreq  {avg_frequency} GHz",
+        "on-click": "kitty -e btop"
+    },
+
+    "custom/memory": {
+        "exec": "awk '/^MemTotal/{t=$2} /^MemAvailable/{a=$2} /^SwapTotal/{s=$2} /^SwapFree/{f=$2} FILENAME~/gtt_used/{g+=$1} FILENAME~/gtt_total/{G+=$1} function row(n,u,m){return sprintf(\"%-5s %.1f / %.1f GiB\",n,u,m)} END{k=1048576; o=row(\"RAM\",(t-a)/k,t/k); if(s)o=o \"\\\\n\" row(\"Swap\",(s-f)/k,s/k); if(G)o=o \"\\\\n\" row(\"GTT\",g/k/1024,G/k/1024); printf \"{\\\"text\\\":\\\"mem\\\",\\\"tooltip\\\":\\\"%s\\\"}\\n\",o}' /proc/meminfo $(ls /sys/class/drm/card[0-9]/device/mem_info_gtt_* 2>/dev/null)",
+        "return-type": "json",
+        "interval": 5,
+        "format": "<span font_family='tabler-icons'>&#x102b7;</span>"
+    },
+
+    "custom/gpu-temp": {
+        "exec": "t=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader 2>/dev/null) || { t=; for h in /sys/class/hwmon/hwmon*; do [ \"$(cat $h/name)\" = amdgpu ] && [ -e $h/temp2_input ] && t=$(($(cat $h/temp1_input) / 1000)); done; }; [ -n \"$t\" ] && printf '%s\\nGPU: %s°C\\n' \"$t\" \"$t\"",
+        "interval": 10,
+        "format": "<span font_family='tabler-icons'>&#x10299;</span>"
+    },
+
+    "temperature": {
+        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+        "input-filename": "temp1_input",
+        "format": "<span font_family='tabler-icons'>&#xeb38;</span>",
+        "tooltip-format": "CPU: {temperatureC}°C"
+    }
 }

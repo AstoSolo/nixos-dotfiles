@@ -1,115 +1,173 @@
 @import "colors.css";
 
+@define-color bar_bg @background;
+@define-color bar_fg @on_surface;
+@define-color accent @primary;
+
 * {
-  padding: 0;
-  margin: 0;
-  min-height: 0;
-  border-radius: 0px 0px 8px 8px;
-  border: none;
-  text-shadow: none;
-  transition: none;
-  box-shadow: none;
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 11pt;
 }
 
 window#waybar {
-  background: @background;
-  font-family: "Nerd Fonts Jetbrains Mono";
-  font-size: 11pt;
-  font-weight: bold;
-
+  background-color: @bar_bg;
+  color: @bar_fg;
 }
 
-#clock {
-  background-color: @surface_container_high;
-  color: @primary_fixed;
-  border-radius: 15px 8px 15px 8px;
-  padding: 4px 10px;
-  margin: 4px 2px;
+/* === Left === */
+#custom-logo {
+  color: @accent;
+  font-size: 14pt;
+  padding: 0 10px 0 12px;
 }
 
-#window {
-  background-color: @surface_container;
-  color: @on_surface;
-  border-radius: 15px 8px 15px 8px;
-  padding: 4px 10px;
-  margin: 4px 2px;
-}
-
-#workspaces,
-#layout,
-#tray,
-#language,
-#bluetooth,
-#network,
-#battery {
-  background-color: @surface_container;
-  color: @on_surface;
-  border-radius: 8px;
-  padding: 2px 6px;
-  margin: 4px 2px;
-}
-
-/* group */
-#backlight,
-#idle_inhibitor,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#wireplumber {
-  background-color: @surface_container;
-  color: @on_surface;
-  font-size: 9pt;
-  border-radius: 8px;
-  padding: 2px 6px;
-  margin: 6px 2px;
-}
-
-
-/* === Workspaces === */
 #workspaces button {
-  color: @on_surface_variant;
-  background-color: transparent;
-  border-radius: 6px;
-  padding: 1px 8px;
-  margin: 1px;
+  color: @bar_fg;
+  padding: 0 9px;
+  border-bottom: 2px solid transparent;
 }
 
 #workspaces button.active {
-  background-color: @primary;
-  color: @on_primary_fixed;
+  border-bottom-color: @accent;
 }
 
 #workspaces button:hover {
-  background-color: @secondary_container;
-  color: @on_primary_fixed;
+  color: @accent;
 }
 
 #workspaces button.urgent {
-  background-color: #ef5e5e;
-  color: #282828;
+  color: #ef5e5e;
+  border-bottom-color: #ef5e5e;
 }
 
-#workspaces button.overview {
-  color: @on_surface;
+#custom-layout {
+  color: @accent;
+  font-size: 12pt;
+  padding: 0 7px;
 }
 
-#tray{
-  background-color: @surface_container;
-  color: @on_surface;
-  padding: 4px 10px;
-  margin: 4px 2px;
-
+box:hover > #custom-layout {
+  color: @bar_fg;
 }
 
-#custom-expand-icon {
+#window {
+  color: @accent;
+  padding: 0 12px;
+}
+
+/* === Center === */
+#clock {
+  font-weight: bold;
+}
+
+#clock.calendar-today {
+  color: @accent;
+}
+
+/* === Right === */
+#custom-tray-arrow {
   color: @on_surface_variant;
-  padding: 0px 0px 0px 10px;
+  font-size: 13pt;
+  padding: 0 4px;
 }
 
+box:hover > #custom-tray-arrow {
+  color: @accent;
+}
 
+#tray {
+  padding: 0 4px;
+}
 
+#language,
+#battery {
+  padding: 0 7px;
+}
 
+#battery {
+  padding-right: 3px;
+}
 
+#battery.warning:not(.charging) {
+  color: #e5c07b;
+}
 
+#battery.critical:not(.charging) {
+  color: #ef5e5e;
+}
 
+#wireplumber,
+#bluetooth,
+#network,
+#custom-power {
+  color: @accent;
+  font-size: 13pt;
+  padding: 0 3px;
+}
+
+#wireplumber:hover,
+#bluetooth:hover,
+#network:hover {
+  color: @bar_fg;
+}
+
+#custom-power {
+  padding-right: 12px;
+}
+
+box:hover > #custom-power {
+  color: #ef5e5e;
+}
+
+/* group */
+#custom-separator {
+  color: alpha(@on_surface_variant, 0.4);
+  padding: 0 4px;
+}
+
+#cpu,
+#custom-memory,
+#custom-gpu-temp,
+#temperature,
+#backlight {
+  color: @on_surface_variant;
+  font-size: 13pt;
+  padding: 0 4px;
+}
+
+#cpu:hover,
+box:hover > #custom-memory,
+box:hover > #custom-gpu-temp,
+#temperature:hover,
+#backlight:hover {
+  color: @accent;
+}
+
+/* === Tooltip and tray menu === */
+tooltip,
+menu {
+  background-color: @bar_bg;
+  border: 1px solid @accent;
+}
+
+menu separator {
+  min-height: 1px;
+  margin: 4px 10px;
+  background-color: alpha(@on_surface_variant, 0.4);
+}
+
+tooltip label {
+  color: @bar_fg;
+  padding: 6px;
+}
+
+menuitem {
+  color: @bar_fg;
+  padding: 4px 10px;
+}
+
+menuitem:hover {
+  background-color: @accent;
+  color: @bar_bg;
+}
