@@ -1,9 +1,8 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, ... }:
 
 {
   imports = [
     ./modules
-    inputs.mangobar.homeManagerModules.default
   ];
   home.username = "astosolo";
   home.homeDirectory = "/home/astosolo";
@@ -168,11 +167,6 @@
       color-scheme = "prefer-dark";
       gtk-theme = "adw-gtk3-dark";
     };
-  };
-
-  services.mangobar = {
-    enable = false;
-    systemdTarget = "mango-session.target";
   };
 
   home.file.".config/nvim".source = ../config/nvim;

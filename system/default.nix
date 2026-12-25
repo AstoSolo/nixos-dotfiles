@@ -141,7 +141,6 @@
     wget
     git
     kitty
-    firefox
     ntfs3g
     disko
     efibootmgr

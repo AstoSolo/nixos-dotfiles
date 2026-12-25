@@ -45,3 +45,8 @@ output_path = '~/.local/share/Steam/millennium/themes/Material-Theme/css/main/co
 [templates.discord]
 input_path = '~/.config/matugen/templates/discord.css'
 output_path = '~/.config/vesktop/themes/midnight-matugen.css'
+
+[templates.pywalfox]
+input_path = '~/.config/matugen/templates/pywalfox-colors.json'
+output_path = '~/.cache/wal/colors.json'
+post_hook = 'pywalfox update'
