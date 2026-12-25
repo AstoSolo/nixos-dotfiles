@@ -118,6 +118,11 @@
   };
 
   programs.gamescope.enable = true;
+  
+  programs.steam = {
+    enable = true;
+    package = pkgs.steamWithMillennium;
+  };
 
   programs.appimage = {
     enable = true;

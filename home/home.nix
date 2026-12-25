@@ -43,7 +43,6 @@
 
     vesktop
     obs-studio
-    steam
     ayugram-desktop
     protontricks
     prismlauncher
@@ -184,12 +183,6 @@
   home.file.".config/mango/".source =
   config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/mango/";
 
-  home.file.".config/mangobar/".source =
-  config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/mangobar/";
-
-  home.file.".config/quickshell/".source =
-  config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/quickshell/";
-
   home.file.".config/fuzzel/".source =
   config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/fuzzel/";
 
@@ -215,12 +208,15 @@
   config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/mako/";
 
   home.file.".config/OpenTabletDriver".source =
-  config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/opentabletdriver";
+  config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/OpenTabletDriver";
 
   home.file.".config/xdg-desktop-portal/".source =
   config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/xdg-desktop-portal/";
 
   home.file.".config/xdg-desktop-portal-wlr/".source =
   config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/xdg-desktop-portal-wlr/";
+
+  home.file.".config/millennium/quick.css".source =
+  config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/millennium/quick.css";
 
 }

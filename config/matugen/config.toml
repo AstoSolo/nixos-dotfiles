@@ -38,3 +38,10 @@ input_path = '~/.config/matugen/templates/mako'
 output_path = '~/.config/mako/mako-colors'
 post_hook = 'makoctl reload'
 
+[templates.steam]
+input_path = '~/.config/matugen/templates/steam.css'
+output_path = '~/.local/share/Steam/millennium/themes/Material-Theme/css/main/colors/matugen.css'
+
+[templates.discord]
+input_path = '~/.config/matugen/templates/discord.css'
+output_path = '~/.config/vesktop/themes/midnight-matugen.css'

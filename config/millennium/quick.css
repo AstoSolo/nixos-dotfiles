@@ -1,0 +1,12 @@
+:root {
+    --corner-radius-full: 0px !important;
+    --corner-radius-extra-large: 0px !important;
+    --corner-radius-large: 0px !important;
+    --corner-radius-medium: 0px !important;
+    --corner-radius-small: 0px !important;
+    --corner-radius-extra-small: 0px !important;
+}
+
+*, *::before, *::after {
+    border-radius: 0 !important;
+}
