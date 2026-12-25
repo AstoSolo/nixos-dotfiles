@@ -14,6 +14,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    mangobar = {
+      url = "github:mangowm/mangobar";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -29,11 +34,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    omen-space = {
-      url = "github:yunusemreyl/omen-space";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Remove when nixrepo update package to support mangowm
     waybar-src = {
       url = "github:Alexays/Waybar";
@@ -41,7 +41,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, mangowm, disko, agenix, omen-space, waybar-src, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, mangowm, disko, agenix, waybar-src, ... }@inputs: {
 
     nixosConfigurations = {
 
@@ -73,6 +73,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
               users.astosolo = import ./home/home.nix;
               backupFileExtension = "backup";
             };
@@ -107,6 +108,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
+              extraSpecialArgs = { inherit inputs; };
               users.astosolo = import ./home/home.nix;
               backupFileExtension = "backup";
             };

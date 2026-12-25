@@ -1,8 +1,10 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
-  imports = [ ./modules ];
-
+  imports = [
+    ./modules
+    inputs.mangobar.homeManagerModules.default
+  ];
   home.username = "astosolo";
   home.homeDirectory = "/home/astosolo";
 
@@ -17,16 +19,14 @@
 
   home.stateVersion = "26.05";
 
-  programs.bash = {
-    enable = true;
-    shellAliases = {
-      btw = "echo i use nixos, btw";
-    };
-  };
-
   services.nextcloud-client = {
     enable = true;
     startInBackground = true;
+  };
+
+  services.easyeffects = {
+    enable = true;
+    # preset = "my-preset";
   };
 
   home.packages = with pkgs; [
@@ -43,13 +43,13 @@
 
     vesktop
     obs-studio
-    easyeffects
     steam
     ayugram-desktop
     protontricks
     prismlauncher
     lutris
     mangohud
+    r2modman
 
     fastfetch
     fetch
@@ -58,7 +58,14 @@
     # Study, hobby stuff
     wordcraft
     photocraft
-    obsidian
+    (pkgs.symlinkJoin {
+      name = "obsidian";
+      paths = [ pkgs.obsidian ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+      wrapProgram $out/bin/obsidian --add-flags "--password-store=gnome-libsecret"
+      '';
+    })
     orca-slicer
     spotiflac
     nicotine-plus
@@ -68,7 +75,6 @@
     ffmpeg
     freecad
 
-    #clion
     (symlinkJoin {
       name = "clion";
       paths = [ jetbrains.clion ];
@@ -83,6 +89,7 @@
     ninja
     gdb
     python314
+    jq
 
 
     # Quick start apps
@@ -91,13 +98,13 @@
     waybar
     mako
     veila
-    rofi
     grim
     wayfreeze
     slurp
     satty
     impala
     wiremix
+    bluetui
 
     # Rice start packages
     quickshell
@@ -144,8 +151,8 @@
       package = pkgs.adw-gtk3;
     };
     iconTheme = {
-      name = "Adwaita";
-      package = pkgs.adwaita-icon-theme;
+      name = "Tela-dark";
+      package = pkgs.tela-icon-theme;
     };
     gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
     gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
@@ -164,6 +171,10 @@
     };
   };
 
+  services.mangobar = {
+    enable = false;
+    systemdTarget = "mango-session.target";
+  };
 
   home.file.".config/nvim".source = ../config/nvim;
 
@@ -172,6 +183,9 @@
 
   home.file.".config/mango/".source =
   config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/mango/";
+
+  home.file.".config/mangobar/".source =
+  config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/mangobar/";
 
   home.file.".config/quickshell/".source =
   config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-dotfiles/config/quickshell/";

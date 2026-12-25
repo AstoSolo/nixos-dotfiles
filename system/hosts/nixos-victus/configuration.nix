@@ -4,7 +4,6 @@
   imports =
     [
       ../../default.nix
-      ../../modules/omen-space.nix
       ./hardware-configuration.nix
     ];
 
@@ -27,25 +26,6 @@
 
   networking.hostName = "nixos-victus";
   networking.networkmanager.enable = true;
-
-  hardware.omen-space = {
-    rgb = {
-      mode = "static";            # breathing, wave, rainbow, aurora, ...
-      colors = [ "00FFAA" ];
-      brightness = 70;
-    };
-
-    undervolt = {
-      curveOptimizer = -10;       # -30..30
-      tccOffset = 0;              # max temp = 100 - offset
-    };
-
-    power.limits = {
-      enable = true;              
-      pl1 = 45;
-      pl2 = 115;
-    };
-  };
 
   hardware.graphics.enable = true;
   hardware.graphics.enable32Bit = true;
