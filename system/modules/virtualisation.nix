@@ -27,6 +27,8 @@
   };
 
   environment.systemPackages = with pkgs; [
+    looking-glass-client
+
     # VM tools
     virt-viewer
     virtio-win
@@ -40,6 +42,7 @@
   ];
 
   systemd = {
+    tmpfiles.rules = ["f /dev/shm/looking-glass 0660 astosolo kvm -"];
     packages = [ pkgs.waydroid-helper ];
 
     # Don't start on boot (libvirtd is socket-activated)
